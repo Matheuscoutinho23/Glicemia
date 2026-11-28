@@ -1,436 +1,666 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#184e40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diário Glicemia">
 <title>Meu Diário de Glicemia</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
-  --g:#184e40;
-  --g2:#256f5b;
-  --g-soft:#e6f1ed;
-  --bg:#f3f6f4;
-  --surface:#ffffff;
-  --surface-2:#f7faf8;
-  --ink:#172621;
-  --muted:#5c6e67;
-  --line:#dfe8e3;
-  --line-strong:#c7d6ce;
-  --red:#b42318;
-  --redbg:#fef0ef;
-  --redline:#f8c8c4;
-  --good:#196b45;
-  --goodbg:#e7f5ee;
-  --goodline:#bfe5d2;
-  --amber:#875b0b;
-  --amberbg:#fff6df;
-  --blue:#2563eb;
-  --shadow-sm:0 1px 2px rgba(16, 42, 31, .04), 0 4px 14px rgba(16, 42, 31, .04);
-  --radius-lg:18px;
-  --radius-md:13px;
-  --radius-sm:9px;
+  --g:#184e40;--g2:#256f5b;--soft:#e6f1ed;
+  --bg:#f3f6f4;--white:#fff;--ink:#172621;
+  --muted:#64756e;--line:#dfe8e3;
+  --red:#b42318;--redbg:#fef0ef;
+  --green:#196b45;--greenbg:#e7f5ee;
+  --shadow:0 3px 14px rgba(16,42,31,.06);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  min-height:100dvh;
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-button,input,textarea,select{
-  font-family:inherit;
-  touch-action:manipulation;
-}
-.mono{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-variant-numeric:tabular-nums;
-}
-
+button,input,textarea{font:inherit}
 header{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(135deg, #133f34 0%, var(--g) 52%, var(--g2) 100%);
-  color:#fff;
-  padding:24px 18px 22px;
-  box-shadow:0 6px 24px rgba(20, 63, 52, .16);
+  background:linear-gradient(135deg,#133f34,var(--g),var(--g2));
+  color:white;padding:25px 18px;
 }
-.header-inner{max-width:780px;margin:auto;position:relative;z-index:1}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:#d9eee6;background:rgba(255,255,255,.14);
-  padding:4px 10px;border-radius:999px;margin-bottom:8px;
-}
-header h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
-header p{margin:0;color:#e1f0ea;font-size:13.5px;max-width:52ch}
-
-main{max-width:780px;margin:auto;padding:14px 12px 48px}
-
-.tabs{
-  display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--g);
-  border-radius:999px;
-  padding:8.5px 14px;
-  white-space:nowrap;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  transition:transform .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.tabs button:hover{border-color:var(--line-strong);transform:translateY(-1px)}
-.tabs button:active{transform:scale(.97)}
-.tabs button.active{
-  background:var(--g);
-  color:#fff;
-  border-color:var(--g);
-  box-shadow:0 4px 12px rgba(24, 78, 64, .22);
-}
-
+.header-inner,main{max-width:780px;margin:auto}
+header h1{font-size:23px;margin:0 0 5px}
+header p{font-size:13px;margin:0;color:#e1f0ea}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;color:#cce8dc}
+main{padding:15px 12px 40px}
 .card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius-lg);
-  padding:16px;
-  margin-bottom:13px;
-  box-shadow:var(--shadow-sm);
+  background:white;border:1px solid var(--line);
+  border-radius:17px;padding:16px;margin-bottom:13px;
+  box-shadow:var(--shadow);
 }
-.card-head{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  margin-bottom:12px;
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+h2{font-size:16px;margin:0}
+.sub{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:13px;padding-bottom:3px}
+.tabs button,.viewtabs button{
+  border:1px solid var(--line);background:white;color:var(--g);
+  padding:9px 14px;border-radius:30px;white-space:nowrap;
+  font-size:13px;font-weight:700;
 }
-.card h2{font-size:16px;font-weight:750;letter-spacing:-.01em;margin:0}
-.card-sub{font-size:12px;color:var(--muted)}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-radius:var(--radius-md);
-  padding:12px 8px;
-  text-align:center;
+.tabs button.active,.viewtabs button.active{background:var(--g);color:white}
+.viewtabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.viewtabs button{border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center}
+.stat b{display:block;font-size:21px;color:var(--g)}
+.stat span{font-size:11px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;font-weight:700;color:#40534b;display:block;margin-bottom:5px}
+input,textarea{
+  width:100%;padding:11px;border:1px solid #c7d6ce;
+  border-radius:9px;background:white;color:var(--ink);min-width:0;
 }
-.stat b{
-  display:block;
-  font-size:21px;
-  font-weight:700;
-  color:var(--g);
-  line-height:1.2;
-  margin-bottom:3px;
-}
-.stat span{font-size:11.5px;font-weight:600;color:var(--muted)}
-
-.viewtabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:#e6efea;padding:4px;border-radius:14px;
-  border:1px solid var(--line);margin-bottom:13px;
-}
-.viewtabs button{
-  border:0;background:transparent;color:var(--muted);
-  border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;
-  cursor:pointer;transition:background-color .15s ease, color .15s ease;
-}
-.viewtabs button.active{
-  background:#fff;color:var(--g);
-  box-shadow:0 2px 8px rgba(16, 42, 31, .08);
-}
-
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{
-  font-size:12px;font-weight:700;color:#3d5049;
-  display:block;margin-bottom:5px;
-}
-input,textarea,select{
-  width:100%;
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius-sm);
-  padding:11px 12px;
-  font-size:14.5px;
-  background:#fff;
-  color:var(--ink);
-  min-width:0;
-}
-input:focus,textarea:focus,select:focus{
-  outline:none;
-  border-color:var(--g2);
-  box-shadow:0 0 0 3px rgba(37, 111, 91, .15);
-}
-textarea{grid-column:1/-1;min-height:68px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #b7d9ca;border-color:var(--g2)}
+textarea{min-height:75px;resize:vertical}
 .full{grid-column:1/-1}
-
-button.primary,.action{
-  border:0;border-radius:11px;
-  background:linear-gradient(180deg, var(--g2) 0%, var(--g) 100%);
-  color:#fff;padding:11.5px 14px;font-weight:700;font-size:13.5px;
-  cursor:pointer;box-shadow:0 3px 10px rgba(24, 78, 64, .18);
-  transition:transform .14s ease, filter .15s ease;
+button{cursor:pointer}
+.primary,.secondary,.danger,.action{
+  border:0;border-radius:10px;padding:11px 14px;
+  font-size:13px;font-weight:700;
 }
-button.primary:hover,.action:hover{filter:brightness(1.04);transform:translateY(-1px)}
-button.primary:active,.action:active{transform:scale(.98)}
-
-button.secondary,.action.secondary{
-  background:var(--g-soft);color:var(--g);
-  border:1px solid #cce0d7;box-shadow:none;
-}
-button.secondary:hover,.action.secondary:hover{background:#dcece5}
-
-.range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
-.range-meta{
-  font-size:12.5px;color:var(--ink);
-  background:var(--surface-2);border:1px solid var(--line);
-  border-left:3.5px solid var(--g2);
-  border-radius:10px;padding:10px 12px;margin-bottom:12px;
-}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button,.actions label{flex:1;min-width:142px;text-align:center}
-
-.entry{
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:13px;
-  margin-top:10px;
-  background:#fff;
-}
-.entrytop{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  margin-bottom:10px;
-}
-.entrytop strong{font-size:14px;font-weight:750}
-.entrytop .tools{white-space:nowrap;display:flex;gap:4px}
-.delete{
-  border:0;background:transparent;color:var(--red);
-  font-size:12px;font-weight:700;padding:5px 8px;
-  border-radius:7px;cursor:pointer;
-}
-.delete.edit-btn{color:var(--g)}
-.delete.edit-btn:hover{background:var(--g-soft)}
-.delete:hover{background:var(--redbg)}
-
-.entrygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.metric{
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:10px;padding:8px 6px;text-align:center;min-width:0;
-}
-.metric small{display:block;color:var(--muted);font-size:10.5px;font-weight:600;margin-bottom:2px}
-.metric b{font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
-.good{background:var(--goodbg);border-color:var(--goodline);color:var(--good)}
-.good small{color:var(--good)}
-.bad{background:var(--redbg);border-color:var(--redline);color:var(--red)}
-.bad small{color:var(--red)}
-
-.note{
-  font-size:12.5px;color:var(--muted);
-  margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);
-  white-space:pre-wrap;
-}
-.empty{text-align:center;color:var(--muted);padding:20px 10px;font-size:13px}
-
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:500}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.alert{padding:11px 13px;border-radius:12px;margin-top:11px;font-size:13px;border:1px solid transparent}
-.alert.red{background:var(--redbg);border-color:var(--redline);color:var(--red)}
-.alert.green{background:var(--goodbg);border-color:var(--goodline);color:var(--good)}
-
-.daynav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.daynav button{
-  border:1px solid var(--line-strong);background:var(--surface-2);
-  border-radius:10px;padding:10px 14px;color:var(--g);
-  font-weight:800;font-size:16px;cursor:pointer;
-}
-.daynav button:hover{background:var(--g-soft)}
-.daynav input{max-width:120px;text-align:center}
-
-.chart-box{
-  position:relative;
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:8px 6px 4px;
-}
-canvas{width:100%;height:224px;display:block;cursor:crosshair}
-.chart-inspect{
-  margin-top:8px;
-  font-size:12px;
-  color:var(--muted);
-  min-height:18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.chartkey{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:500;margin-top:10px}
-
-.print-banner{
-  display:none;background:var(--surface-2);border:1px solid var(--line-strong);
-  border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:13px;
-}
-footer{font-size:11.5px;color:var(--muted);text-align:center;padding:8px 12px 28px}
+.primary,.action{background:var(--g);color:white}
+.secondary{background:var(--soft);color:var(--g)}
+.danger{background:var(--redbg);color:var(--red)}
 .hidden{display:none!important}
-
-@media(max-width:520px){
-  .range-grid{grid-template-columns:1fr}
+.entry{
+  border:1px solid var(--line);border-radius:13px;
+  padding:12px;margin-top:10px;background:#fff;
 }
+.entrytop{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+.entrytop strong{font-size:14px}
+.tools{display:flex;gap:4px}
+.smallbtn{border:0;background:var(--soft);color:var(--g);padding:6px 9px;border-radius:7px;font-size:11px;font-weight:700}
+.smallbtn.del{background:var(--redbg);color:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.metric{padding:9px 4px;text-align:center;border-radius:9px;background:#f7faf8;border:1px solid var(--line);min-width:0}
+.metric small{display:block;font-size:10px;color:var(--muted)}
+.metric b{font-size:15px;overflow-wrap:anywhere}
+.good{background:var(--greenbg);border-color:#bfe5d2;color:var(--green)}
+.good small{color:var(--green)}
+.bad{background:var(--redbg);border-color:#f8c8c4;color:var(--red)}
+.bad small{color:var(--red)}
+.note{font-size:12px;color:var(--muted);margin-top:9px;white-space:pre-wrap}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+.alert{padding:10px;border-radius:10px;font-size:12px;margin-top:10px}
+.alert.red{background:var(--redbg);color:var(--red)}
+.alert.green{background:var(--greenbg);color:var(--green)}
+.daynav{display:grid;grid-template-columns:45px 1fr 45px;gap:8px;align-items:end}
+.daynav button{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--g);font-size:20px}
+.chartbox{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:8px}
+canvas{width:100%;height:220px;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button,.actions label{flex:1;min-width:135px;text-align:center}
+.info{font-size:12px;color:var(--muted);margin:0 0 12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 @media(max-width:390px){
-  .entrygrid{grid-template-columns:repeat(2,1fr)}
-  .stats{gap:6px}
-  .stat b{font-size:18px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .stats b{font-size:18px}
 }
 @media print{
-  body{background:#fff}
-  header,.tabs,.viewtabs,#formCard,#dailyCard,.no-print,.chart-inspect,footer{display:none!important}
-  main{max-width:none;padding:0}
-  .print-banner{display:block}
-  .card{box-shadow:none;break-inside:avoid;border:0;padding:10px 0}
-  .entry{break-inside:avoid;box-shadow:none}
+  header,.tabs,.viewtabs,#formCard,#dailyCard,.no-print,footer{display:none!important}
+  body{background:white}
+  main{padding:0}
+  .card{box-shadow:none;border:0}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Diário Glicemia">
 </head>
 <body>
+
 <header>
-  <div class="header-inner">
-    <div class="eyebrow">Acompanhamento Pessoal</div>
-    <h1>Meu Diário de Glicemia</h1>
-    <p>Histórico, gráficos, consultas diárias e relatórios por data em um só lugar.</p>
-  </div>
+ <div class="header-inner">
+  <div class="eyebrow">Acompanhamento pessoal</div>
+  <h1>Meu Diário de Glicemia</h1>
+  <p>Seu histórico de glicemia, gráficos e relatórios em um só lugar.</p>
+ </div>
 </header>
 
 <main>
-  <div class="print-banner" id="printBanner"></div>
+ <nav class="tabs" id="months"></nav>
 
-  <nav class="tabs" id="tabs" aria-label="Meses"></nav>
-
-  <section class="card">
-    <div class="card-head">
-      <h2 id="monthTitle">Resumo do mês</h2>
-      <span class="card-sub">Faixa 75–150 mg/dL</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><b class="mono" id="avgFast">—</b><span>Média jejum</span></div>
-      <div class="stat"><b class="mono" id="avgNight">—</b><span>Média noite</span></div>
-      <div class="stat"><b class="mono" id="count">0</b><span>Medições</span></div>
-    </div>
-    <div id="alerts"></div>
-  </section>
-
-  <div class="viewtabs no-print">
-    <button type="button" id="monthViewBtn" class="active">Visão do mês</button>
-    <button type="button" id="dayViewBtn">Dia por dia</button>
+ <section class="card">
+  <div class="head">
+   <h2 id="monthTitle">Resumo do mês</h2>
+   <span class="sub">75–150 mg/dL</span>
   </div>
+  <div class="stats">
+   <div class="stat"><b id="avgFast">—</b><span>Média jejum</span></div>
+   <div class="stat"><b id="avgNight">—</b><span>Média noite</span></div>
+   <div class="stat"><b id="count">0</b><span>Medições</span></div>
+  </div>
+  <div id="alerts"></div>
+ </section>
 
-  <section class="card hidden" id="dailyCard">
-    <div class="card-head">
-      <h2>Consultar um dia</h2>
-      <span class="card-sub">Navegação rápida</span>
-    </div>
-    <div class="daynav">
-      <button type="button" id="prevDay" aria-label="Dia anterior">‹</button>
-      <div style="flex:1">
-        <label for="selectedDay">Dia do mês</label>
-        <input class="mono" id="selectedDay" type="number" min="1" max="31" value="1">
+ <div class="viewtabs no-print">
+  <button class="active" id="monthBtn">Visão do mês</button>
+  <button id="dayBtn">Dia por dia</button>
+ </div>
+
+ <section class="card hidden" id="dailyCard">
+  <div class="head"><h2>Consultar um dia</h2></div>
+  <div class="daynav">
+   <button id="prevDay">‹</button>
+   <div>
+    <label for="selectedDay">Data</label>
+    <input type="date" id="selectedDay">
+   </div>
+   <button id="nextDay">›</button>
+  </div>
+  <div id="dayDetail"></div>
+ </section>
+
+ <section class="card" id="chartCard">
+  <div class="head"><h2>Evolução no mês</h2><span class="sub">Glicemia</span></div>
+  <div class="chartbox"><canvas id="chart"></canvas></div>
+  <div class="legend">
+   <span><i class="dot" style="background:#256f5b"></i>Jejum</span>
+   <span><i class="dot" style="background:#2563eb"></i>Noite</span>
+   <span>Faixa visual: 75–150</span>
+  </div>
+ </section>
+
+ <section class="card" id="formCard">
+  <div class="head">
+   <h2 id="formTitle">Adicionar registro</h2>
+   <span class="sub">Salvo neste aparelho</span>
+  </div>
+  <form id="entryForm">
+   <div class="full">
+    <label for="date">Data do registro</label>
+    <input type="date" id="date" required>
+   </div>
+   <div>
+    <label for="fasting">Glicemia em jejum (mg/dL)</label>
+    <input type="number" id="fasting" min="0" step="1" placeholder="Ex.: 105">
+   </div>
+   <div>
+    <label for="doseAm">Dose manhã</label>
+    <input type="number" id="doseAm" min="0" step="any" placeholder="Conforme prescrição">
+   </div>
+   <div>
+    <label for="night">Glicemia à noite (mg/dL)</label>
+    <input type="number" id="night" min="0" step="1" placeholder="Ex.: 112">
+   </div>
+   <div>
+    <label for="dosePm">Dose noite</label>
+    <input type="number" id="dosePm" min="0" step="any" placeholder="Conforme prescrição">
+   </div>
+   <div class="full">
+    <label for="notes">Observações</label>
+    <textarea id="notes" placeholder="Sintomas, refeições, exercícios ou outras observações..."></textarea>
+   </div>
+   <button class="primary full" type="submit" id="saveBtn">Salvar registro</button>
+   <button class="secondary full hidden" type="button" id="cancelEdit">Cancelar edição</button>
+  </form>
+ </section>
+
+ <section class="card">
+  <div class="head"><h2 id="listTitle">Registros do mês</h2></div>
+  <div class="legend">
+   <span><i class="dot" style="background:#238859"></i>75 a 150 mg/dL</span>
+   <span><i class="dot" style="background:#d0443e"></i>Abaixo de 75 ou acima de 150</span>
+  </div>
+  <div id="entries"></div>
+ </section>
+
+ <section class="card" id="reportCard">
+  <div class="head">
+   <h2>Relatórios</h2>
+   <span class="sub">PDF e CSV</span>
+  </div>
+  <p class="info">Escolha o período desejado para gerar seu relatório.</p>
+  <div class="range no-print">
+   <div><label for="startDate">Data inicial</label><input type="date" id="startDate"></div>
+   <div><label for="endDate">Data final</label><input type="date" id="endDate"></div>
+  </div>
+  <div class="alert green" id="reportSummary">Selecione um período.</div>
+  <div class="actions no-print" style="margin-top:12px">
+   <button class="secondary" id="tenDaysBtn">Últimos 10 dias</button>
+   <button class="secondary" id="allDatesBtn">Todos os registros</button>
+   <button class="action" id="reportBtn">Gerar PDF</button>
+   <button class="secondary" id="csvBtn">Exportar CSV</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="head"><h2>Backup dos dados</h2><span class="sub">Segurança</span></div>
+  <p class="info">Exporte uma cópia dos seus registros regularmente para não perder seus dados.</p>
+  <div class="actions no-print">
+   <button class="action" id="exportBtn">Exportar backup</button>
+   <label class="secondary" style="cursor:pointer;padding:11px;border-radius:10px">
+    Importar backup
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+   </label>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Sobre os alertas</h2>
+  <p class="info" style="margin-top:8px">
+   Os indicadores usam os limites visuais definidos no aplicativo:
+   abaixo de 75 mg/dL ou acima de 150 mg/dL aparecem em vermelho.
+   Valores entre 75 e 150 mg/dL aparecem em verde.
+  </p>
+  <p class="info">Essas cores são apenas referências visuais e não substituem as metas individuais definidas pela equipe de saúde.</p>
+ </section>
+</main>
+<footer>Meu Diário de Glicemia · Seus dados ficam armazenados neste aparelho.</footer>
+
+<script>
+const STORAGE_KEY = "meu_diario_glicemia_v3";
+const $ = id => document.getElementById(id);
+
+let records = loadRecords();
+let selectedMonth = new Date().toISOString().slice(0,7);
+let editingId = null;
+let view = "month";
+
+function today(){
+  const d = new Date();
+  return localDate(d);
+}
+function localDate(d){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function loadRecords(){
+  try{
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data.filter(r => r && r.date) : [];
+  }catch(e){return []}
+}
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
+}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function formatDate(date){
+  if(!date) return "";
+  const [y,m,d] = date.split("-");
+  return `${d}/${m}/${y}`;
+}
+function monthName(month){
+  const [y,m] = month.split("-");
+  return new Date(Number(y),Number(m)-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+}
+function monthRecords(){
+  return records.filter(r=>r.date.startsWith(selectedMonth))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+}
+function average(field,list){
+  const values=list.map(r=>Number(r[field])).filter(v=>Number.isFinite(v)&&rValue(v));
+  return values.length ? Math.round(values.reduce((a,b)=>a+b,0)/values.length) : "—";
+}
+function rValue(v){return v>=0}
+function isBad(value){
+  return value!=="" && value!==null && value!==undefined &&
+    (Number(value)<75 || Number(value)>150);
+}
+function metric(value,label){
+  if(value==="" || value===null || value===undefined) return "";
+  return `<div class="metric ${isBad(value)?"bad":"good"}">
+    <small>${label}</small><b>${escapeHTML(value)}</b></div>`;
+}
+function renderMonths(){
+  const months = new Set([new Date().toISOString().slice(0,7),...records.map(r=>r.date.slice(0,7))]);
+  const ordered=[...months].sort().reverse();
+  $("months").innerHTML=ordered.map(m=>
+    `<button class="${m===selectedMonth?"active":""}" data-month="${m}">${monthName(m)}</button>`
+  ).join("");
+  $("months").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    selectedMonth=b.dataset.month;
+    render();
+  });
+}
+function renderSummary(list){
+  const fast=list.filter(r=>r.fasting!==""&&r.fasting!=null);
+  const night=list.filter(r=>r.night!==""&&r.night!=null);
+  $("monthTitle").textContent="Resumo de "+monthName(selectedMonth);
+  $("avgFast").textContent=average("fasting",fast);
+  $("avgNight").textContent=average("night",night);
+  $("count").textContent=fast.length+night.length;
+  const values=[...fast.map(r=>Number(r.fasting)),...night.map(r=>Number(r.night))];
+  const high=values.filter(v=>v>150).length;
+  const low=values.filter(v=>v<75).length;
+  $("alerts").innerHTML=(high||low)
+    ? `<div class="alert red">${low} medição(ões) abaixo de 75 e ${high} acima de 150 mg/dL neste mês.</div>`
+    : `<div class="alert green">Nenhuma medição fora da faixa visual definida neste mês.</div>`;
+}
+function entryHTML(r){
+  return `<article class="entry">
+    <div class="entrytop">
+      <strong>${formatDate(r.date)} ${r.label?"· "+escapeHTML(r.label):""}</strong>
+      <div class="tools">
+        <button class="smallbtn" onclick="editRecord('${r.id}')">Editar</button>
+        <button class="smallbtn del" onclick="deleteRecord('${r.id}')">Excluir</button>
       </div>
-      <button type="button" id="nextDay" aria-label="Próximo dia">›</button>
     </div>
-    <div id="dayDetail"></div>
-  </section>
+    <div class="metrics">
+      ${metric(r.fasting,"Jejum")}
+      ${metric(r.doseAm,"Dose manhã")}
+      ${metric(r.night,"Noite")}
+      ${metric(r.dosePm,"Dose noite")}
+    </div>
+    ${r.notes?`<div class="note">${escapeHTML(r.notes)}</div>`:""}
+  </article>`;
+}
+function renderEntries(list){
+  $("entries").innerHTML=list.length?list.map(entryHTML).join(""):'<div class="empty">Nenhum registro neste mês.</div>';
+  $("listTitle").textContent="Registros do mês ("+list.length+")";
+}
+function renderDay(){
+  const date=$("selectedDay").value;
+  const list=records.filter(r=>r.date===date).sort((a,b)=>a.date.localeCompare(b.date));
+  $("dayDetail").innerHTML=list.length?list.map(entryHTML).join(""):'<div class="empty">Nenhum registro nesta data.</div>';
+}
+function drawChart(list){
+  const canvas=$("chart");
+  const rect=canvas.getBoundingClientRect();
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=Math.max(300,rect.width*ratio);
+  canvas.height=220*ratio;
+  const ctx=canvas.getContext("2d");
+  ctx.scale(ratio,ratio);
+  const w=canvas.width/ratio,h=220;
+  const pad={l:35,r:12,t:15,b:27};
+  const cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+  const maxDay=new Date(Number(selectedMonth.slice(0,4)),Number(selectedMonth.slice(5,7)),0).getDate();
+  const yMin=0,yMax=250;
+  const x=day=>pad.l+(day-1)/Math.max(1,maxDay-1)*cw;
+  const y=v=>pad.t+(yMax-v)/(yMax-yMin)*ch;
 
-  <section class="card" id="chartCard">
-    <div class="card-head">
-      <h2>Evolução no mês</h2>
-      <span class="card-sub">Toque nos pontos</span>
-    </div>
-    <div class="chart-box">
-      <canvas id="chart" aria-label="Gráfico da glicemia ao longo do mês"></canvas>
-    </div>
-    <div class="chart-inspect" id="chartInspect">
-      <span>Toque ou passe o cursor no gráfico para ver os valores do dia.</span>
-    </div>
-    <div class="chartkey">
-      <span><i class="dot" style="background:#256f5b"></i>Jejum</span>
-      <span><i class="dot" style="background:#2563eb"></i>Noite</span>
-      <span>Faixa visual: 75–150 mg/dL</span>
-    </div>
-  </section>
+  ctx.font="10px system-ui";
+  [0,75,150,200,250].forEach(v=>{
+    ctx.strokeStyle=v===75||v===150?"#b6cfc2":"#e2eae5";
+    ctx.setLineDash(v===75||v===150?[4,4]:[]);
+    ctx.beginPath();ctx.moveTo(pad.l,y(v));ctx.lineTo(w-pad.r,y(v));ctx.stroke();
+    ctx.fillStyle="#64756e";ctx.fillText(v,pad.l-27,y(v)+3);
+  });
+  ctx.setLineDash([]);
+  for(let d=1;d<=maxDay;d++){
+    if(d===1||d%5===0||d===maxDay){
+      ctx.fillStyle="#64756e";ctx.fillText(d,x(d)-4,h-7);
+    }
+  }
+  function series(field,color){
+    const points=list.filter(r=>r[field]!==""&&r[field]!=null)
+      .sort((a,b)=>a.date.localeCompare(b.date));
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+    ctx.beginPath();
+    points.forEach((r,i)=>{
+      const px=x(Number(r.date.slice(8,10))),py=y(Number(r[field]));
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    });
+    ctx.stroke();
+    points.forEach(r=>{
+      const px=x(Number(r.date.slice(8,10))),py=y(Number(r[field]));
+      ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fill();
+    });
+  }
+  series("fasting","#256f5b");
+  series("night","#2563eb");
+}
+function render(){
+  const list=monthRecords();
+  renderMonths();
+  renderSummary(list);
+  renderEntries(list);
+  if(view==="day")renderDay();
+  drawChart(list);
+}
+function resetForm(){
+  editingId=null;
+  $("entryForm").reset();
+  $("date").value=today();
+  $("formTitle").textContent="Adicionar registro";
+  $("saveBtn").textContent="Salvar registro";
+  $("cancelEdit").classList.add("hidden");
+}
+$("entryForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const date=$("date").value;
+  const fasting=$("fasting").value;
+  const doseAm=$("doseAm").value;
+  const night=$("night").value;
+  const dosePm=$("dosePm").value;
+  if(!date){alert("Informe a data.");return}
+  if([fasting,doseAm,night,dosePm].every(v=>v==="")){
+    alert("Preencha pelo menos um campo de medição ou dose.");return;
+  }
+  const item={
+    id:editingId||crypto.randomUUID(),
+    date,fasting,doseAm,night,dosePm,
+    notes:$("notes").value.trim()
+  };
+  if(editingId){
+    records=records.map(r=>r.id===editingId?item:r);
+  }else{
+    records.push(item);
+  }
+  selectedMonth=date.slice(0,7);
+  $("selectedDay").value=date;
+  save();resetForm();render();
+  alert("Registro salvo com sucesso!");
+});
+function editRecord(id){
+  const r=records.find(x=>x.id===id);if(!r)return;
+  editingId=id;
+  $("date").value=r.date;
+  $("fasting").value=r.fasting??"";
+  $("doseAm").value=r.doseAm??"";
+  $("night").value=r.night??"";
+  $("dosePm").value=r.dosePm??"";
+  $("notes").value=r.notes??"";
+  $("formTitle").textContent="Editar registro";
+  $("saveBtn").textContent="Salvar alterações";
+  $("cancelEdit").classList.remove("hidden");
+  $("formCard").scrollIntoView({behavior:"smooth"});
+}
+function deleteRecord(id){
+  if(!confirm("Deseja excluir este registro? Esta ação não pode ser desfeita."))return;
+  records=records.filter(r=>r.id!==id);
+  save();render();
+}
+$("cancelEdit").onclick=resetForm;
 
-  <section class="card" id="formCard">
-    <div class="card-head">
-      <h2 id="formTitle">Adicionar registro</h2>
-      <span class="card-sub">Salvo no aparelho</span>
-    </div>
-    <form id="entryForm">
-      <div><label for="day">Dia</label><input class="mono" id="day" type="number" min="1" max="31" required placeholder="Ex.: 21"></div>
-      <div><label for="dateLabel">Data / identificação</label><input id="dateLabel" maxlength="30" placeholder="Ex.: 21/11 ou Manhã"></div>
-      <div><label for="fasting">Glicemia em jejum (mg/dL)</label><input class="mono" id="fasting" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 105"></div>
-      <div><label for="doseAm">Dose (manhã)</label><input class="mono" id="doseAm" type="number" min="0" step="any" inputmode="decimal" placeholder="Conforme prescrição"></div>
-      <div><label for="night">Glicemia à noite (mg/dL)</label><input class="mono" id="night" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 112"></div>
-      <div><label for="dosePm">Dose (noite)</label><input class="mono" id="dosePm" type="number" min="0" step="any" inputmode="decimal" placeholder="Conforme prescrição"></div>
-      <div class="full"><label for="notes">Observações</label><textarea id="notes" placeholder="Sintomas, refeições diferentes, exercício ou outras observações…"></textarea></div>
-      <button class="primary full" type="submit" id="saveBtn">Salvar registro</button>
-      <button class="secondary full hidden" type="button" id="cancelEdit">Cancelar edição</button>
-    </form>
-  </section>
+$("monthBtn").onclick=()=>{
+  view="month";
+  $("monthBtn").classList.add("active");
+  $("dayBtn").classList.remove("active");
+  $("dailyCard").classList.add("hidden");
+  $("chartCard").classList.remove("hidden");
+  $("listTitle").textContent="Registros do mês";
+};
+$("dayBtn").onclick=()=>{
+  view="day";
+  $("dayBtn").classList.add("active");
+  $("monthBtn").classList.remove("active");
+  $("dailyCard").classList.remove("hidden");
+  $("chartCard").classList.add("hidden");
+  if(!$("selectedDay").value)$("selectedDay").value=today();
+  renderDay();
+};
+$("selectedDay").onchange=renderDay;
+function moveDay(amount){
+  const d=new Date($("selectedDay").value+"T12:00:00");
+  d.setDate(d.getDate()+amount);
+  $("selectedDay").value=localDate(d);
+  renderDay();
+}
+$("prevDay").onclick=()=>moveDay(-1);
+$("nextDay").onclick=()=>moveDay(1);
+window.addEventListener("resize",()=>drawChart(monthRecords()));
 
-  <section class="card" id="listCard">
-    <div class="card-head">
-      <h2 id="listTitle">Registros do mês</h2>
-    </div>
-    <div class="legend">
-      <span><i class="dot" style="background:#238859"></i>75 a 150 mg/dL</span>
-      <span><i class="dot" style="background:#d0443e"></i>Abaixo de 75 ou acima de 150 mg/dL</span>
-    </div>
-    <div id="entries"></div>
-  </section>
+function getReportRecords(){
+  const start=$("startDate").value;
+  const end=$("endDate").value;
+  if(!start||!end)throw new Error("Selecione a data inicial e final.");
+  if(start>end)throw new Error("A data inicial não pode ser posterior à data final.");
+  return records.filter(r=>r.date>=start&&r.date<=end)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+}
+function reportStats(list){
+  const f=list.filter(r=>r.fasting!==""&&r.fasting!=null).map(r=>Number(r.fasting));
+  const n=list.filter(r=>r.night!==""&&r.night!=null).map(r=>Number(r.night));
+  const all=[...f,...n];
+  return {
+    avgF:f.length?Math.round(f.reduce((a,b)=>a+b,0)/f.length):"—",
+    avgN:n.length?Math.round(n.reduce((a,b)=>a+b,0)/n.length):"—",
+    total:all.length,low:all.filter(v=>v<75).length,high:all.filter(v=>v>150).length
+  };
+}
+function updateReportSummary(){
+  try{
+    const list=getReportRecords(),s=reportStats(list);
+    $("reportSummary").className="alert green";
+    $("reportSummary").textContent=
+      `${list.length} dia(s) com registro · ${s.total} medição(ões) · Média jejum: ${s.avgF} · Média noite: ${s.avgN}`;
+  }catch(e){
+    $("reportSummary").className="alert red";
+    $("reportSummary").textContent=e.message;
+  }
+}
+$("startDate").onchange=updateReportSummary;
+$("endDate").onchange=updateReportSummary;
 
-  <section class="card" id="reportCard">
-    <div class="card-head">
-      <h2>Relatórios</h2>
-      <span class="card-sub">PDF e CSV por data</span>
-    </div>
-    <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px">Escolha a data inicial e a data final do período para gerar PDF/impressão ou exportar CSV.</p>
-    <div class="range-grid no-print">
-      <div>
-        <label for="startDate">Data inicial</label>
-        <input class="mono" id="startDate" type="date">
-      </div>
-      <div>
-        <label for="endDate">Data final</label>
-        <input class="mono" id="endDate" type="date">
-      </div>
-    </div>
-    <div class="range-meta" id="reportSummary">Carregando período…</div>
-    <div class="actions no-print">
-      <button type="button" class="action secondary" id="tenDaysBtn">Período de 10 dias</button>
-      <button type="button" class="action secondary" id="allDatesBtn">Todos os registros</button>
-      <button type="button" class="action" id="reportBtn">Gerar relatório / PDF</button>
-      <button type="button" class="action secondary" id="csvBtn">Baixar CSV do período</button>
-    </div>
-  </section>
+$("tenDaysBtn").onclick=()=>{
+  const end=new Date();
+  const start=new Date();start.setDate(start.getDate()-9);
+  $("startDate").value=localDate(start);
+  $("endDate").value=localDate(end);
+  updateReportSummary();
+};
+$("allDatesBtn").onclick=()=>{
+  if(!records.length){alert("Ainda não existem registros.");return}
+  const dates=records.map(r=>r.date).sort();
+  $("startDate").value=dates[0];
+  $("endDate").value=dates[dates.length-1];
+  updateReportSummary();
+};
 
-  <section class="card">
-    <div class="card-head">
-      <h2>Backup dos dados</h2>
-      <span class="card-sub">JSON local</span>
-    </div>
-    <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px">Os registros ficam salvos neste navegador/aparelho. Exporte um backup regularmente.</p>
-    <div class="actions no-print">
-      <button type="button" class="action" id="exportBtn">Exportar backup</button>
-      <label class="action secondary" style="cursor:pointer">Importar backup<input id="importFile" type="file" accept="application/json" hidden></label>
-    </div>
-  </section>
+function reportHTML(list,start,end){
+  const s=reportStats(list);
+  const rows=list.map(r=>`
+    <tr>
+      <td>${formatDate(r.date)}</td>
+      <td>${escapeHTML(r.fasting||"—")}</td>
+      <td>${escapeHTML(r.doseAm||"—")}</td>
+      <td>${escapeHTML(r.night||"—")}</td>
+      <td>${escapeHTML(r.dosePm||"—")}</td>
+      <td>${escapeHTML(r.notes||"")}</td>
+    </tr>`).join("");
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <title>Relatório de Glicemia</title>
+  <style>
+  body{font:13px Arial,sans-serif;color:#172621;margin:28px}
+  h1{color:#184e40;margin-bottom:4px}
+  .muted{color:#64756e;font-size:12px}
+  .stats{display:flex;gap:12px;margin:20px 0}
+  .stat{flex:1;border:1px solid #dfe8e3;border-radius:8px;padding:12px}
+  .stat b{display:block;font-size:19px;color:#184e40}
+  table{width:100%;border-collapse:collapse;margin-top:15px}
+  th,td{border:1px solid #dfe8e3;padding:8px;text-align:left}
+  th{background:#e6f1ed;color:#184e40}
+  tr{break-inside:avoid}
+  .actions{margin-bottom:20px}
+  button{background:#184e40;color:white;border:0;border-radius:6px;padding:10px 16px}
+  @media print{.actions{display:none}body{margin:12mm}}
+  </style></head><body>
+  <div class="actions"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
+  <h1>Meu Diário de Glicemia</h1>
+  <p class="muted">Relatório de ${formatDate(start)} até ${formatDate(end)}</p>
+  <div class="stats">
+   <div class="stat"><b>${s.avgF}</b>Média em jejum</div>
+   <div class="stat"><b>${s.avgN}</b>Média à noite</div>
+   <div class="stat"><b>${s.total}</b>Total de medições</div>
+  </div>
+  <p>Fora da faixa visual: ${s.low} abaixo de 75 mg/dL · ${s.high} acima de 150 mg/dL.</p>
+  <table><thead><tr><th>Data</th><th>Jejum</th><th>Dose manhã</th><th>Noite</th><th>Dose noite</th><th>Observações</th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="6">Nenhum registro no período.</td></tr>'}</tbody></table>
+  <p class="muted">Relatório gerado pelo Meu Diário de Glicemia. Os valores não substituem orientação médica.</p>
+  </body></html>`;
+}
+$("reportBtn").onclick=()=>{
+  try{
+    const list=getReportRecords();
+    if(!list.length){alert("Não existem registros neste período.");return}
+    const html=reportHTML(list,$("startDate").value,$("endDate").value);
+    const win=window.open("","_blank");
+    if(!win){alert("Permita pop-ups para gerar o relatório.");return}
+    win.document.open();win.document.write(html);win.document.close();
+  }catch(e){alert(e.message)}
+};
+$("csvBtn").onclick=()=>{
+  try{
+    const list=getReportRecords();
+    if(!list.length){alert("Não existem registros neste período.");return}
+    const headers=["Data","Glicemia em jejum","Dose manhã","Glicemia à noite","Dose noite","Observações"];
+    const rows=list.map(r=>[
+      formatDate(r.date),r.fasting,r.doseAm,r.night,r.dosePm,r.notes
+    ]);
+    const csv=[headers,...rows].map(row=>row.map(v=>
+      `"${String(v??"").replace(/"/g,'""')}"`
+    ).join(";")).join("\r\n");
+    downloadFile("\uFEFF"+csv,`glicemia_${$("startDate").value}_${$("endDate").value}.csv`,"text/csv;charset=utf-8");
+  }catch(e){alert(e.message)}
+};
+function downloadFile(content,name,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("exportBtn").onclick=()=>{
+  const backup={app:"Meu Diário de Glicemia",version:3,exportedAt:new Date().toISOString(),records};
+  downloadFile(JSON.stringify(backup,null,2),"backup_glicemia.json","application/json");
+};
+$("importFile").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    const imported=Array.isArray(data)?data:data.records;
+    if(!Array.isArray(imported))throw new Error("Formato de backup inválido.");
+    const valid=imported.filter(r=>r&&typeof r.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.date));
+    if(!valid.length)throw new Error("Nenhum registro válido encontrado.");
+    if(!confirm(`Foram encontrados ${valid.length} registros. Deseja substituir os dados atuais?`))return;
+    records=valid.map(r=>({
+      id:r.id||crypto.randomUUID(),date:r.date,
+      fasting:r.fasting??"",doseAm:r.doseAm??"",
+      night:r.night??"",dosePm:r.dosePm??"",
+      notes:r.notes??""
+    }));
+    save();render();alert("Backup importado com sucesso!");
+  }catch(err){alert("Não foi possível importar: "+err.message)}
+  finally{e.target.value=""}
+};
 
-  <section class="card">
-    <h2>Sobre os alertas</h2>
-    <p style="font-size:12.5px;
+$("date").value=today();
+$("selectedDay").value=today();
+const initialStart=new Date();initialStart.setDate(initialStart.getDate()-9);
+$("startDate").value=localDate(initialStart);
+$("endDate").value=today();
+render();
+updateReportSummary();
+
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
